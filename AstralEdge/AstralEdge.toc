@@ -1,0 +1,40 @@
+## Interface: 16001
+## AllowLoadGameType: standard, camelot
+## Title: |cff00d4aaAstralEdge|r
+## Notes: TradingView AH charts, live order book, 3-house arbitrage, Craftsman's Writs & Waylaid Crates, profession planner, shopping lists, and trade ledger.
+## Author: AstralEdge
+## Version: 0.1.0
+## IconTexture: Interface\AddOns\AstralEdge\Media\icon
+## Category-enUS: Auctions
+## X-Category: Auction & Economy
+## X-License: MIT
+## X-Website: https://astraledge.org/
+## X-Bug-Tracker: https://github.com/jak-pan/astraledge/issues
+## X-Discord: https://discord.gg/nBbJxP29Hp
+## OptionalDeps: Syndicator, Questie
+## SavedVariables: AstralEdgeDB
+
+Core\Init.lua
+Core\Compat.lua
+Data\SyncedMarket.lua
+Data\DemandCatalog.lua
+Data\WritsData.lua
+Data\ProfessionsData.lua
+Data\VendorItems.lua
+Core\DB.lua
+Core\HouseDetect.lua
+Core\Pricing.lua
+Core\RecipeCalc.lua
+Core\Inventory.lua
+Core\Ledger.lua
+Core\Shopping.lua
+Core\Scanner.lua
+Core\GuildSync.lua
+Core\Import.lua
+UI\Theme.lua
+UI\Chart.lua
+UI\OrderBook.lua
+UI\Terminal.lua
+UI\Tour.lua
+UI\Tooltip.lua
+Slash.lua

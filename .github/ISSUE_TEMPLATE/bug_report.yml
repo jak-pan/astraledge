@@ -1,0 +1,55 @@
+name: Bug Report
+description: Report a bug, UI glitch, scan issue, or Lua error in AstralEdge
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Tip: type `/ae bug` in-game to copy your version, ruleset, and scan diagnostics in one click.
+  - type: input
+    id: version
+    attributes:
+      label: AstralEdge Version
+      description: Shown in AddOns list, `/ae settings`, or `/ae bug`
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: WoW Region / Server Ruleset
+      description: e.g. US PvP, EU PvE, or ruleset key from `/ae bug`
+      placeholder: "us_pvp"
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: "`/ae bug` Diagnostic Output (Optional)"
+      description: Run `/ae bug` in game, press Ctrl+C, and paste here.
+      render: text
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: What were you doing when the issue happened (which tab, AH house, scan mode)?
+      placeholder: |
+        1. Opened AstralEdge at Orgrimmar AH
+        2. Clicked Professions -> Engineering
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+      description: What did you expect to see, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: lua_error
+    attributes:
+      label: Lua Error / BugSack Trace (If Any)
+      description: Paste any Lua error message from BugSack or `/console scriptErrors 1`.
+      render: lua

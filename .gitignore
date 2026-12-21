@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.zip
+.vscode/
+.idea/
+sync/config.json
+sync/*.db
+sync/*.sqlite

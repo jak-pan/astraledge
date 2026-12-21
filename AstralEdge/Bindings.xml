@@ -1,0 +1,8 @@
+<Bindings>
+  <Binding name="ASTRALEDGE_SHOPPING_ADD" header="ASTRALEDGE">
+    AstralEdge_QuickAddHoveredToShopping()
+  </Binding>
+  <Binding name="ASTRALEDGE_SHOPPING_ADD_MATS" header="ASTRALEDGE">
+    AstralEdge_QuickAddHoveredMatsToShopping()
+  </Binding>
+</Bindings>

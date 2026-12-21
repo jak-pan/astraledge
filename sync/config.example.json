@@ -1,0 +1,8 @@
+{
+  "client_id": "YOUR_BLIZZARD_CLIENT_ID",
+  "client_secret": "YOUR_BLIZZARD_CLIENT_SECRET",
+  "region": "eu",
+  "ruleset": "pvp",
+  "addon_dir": "/Applications/World of Warcraft/_classic_era_/Interface/AddOns/AstralEdge",
+  "max_items": 2500
+}

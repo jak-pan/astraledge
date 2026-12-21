@@ -1,0 +1,20 @@
+package-as: AstralEdge
+
+move-folders:
+  AstralEdge/AstralEdge: AstralEdge
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - tests
+  - sync
+  - README.md
+  - CHANGELOG.md
+  - CURSEFORGE.md
+  - LICENSE
+  - .gitignore
+  - .github
+  - "*.zip"
+  - .DS_Store

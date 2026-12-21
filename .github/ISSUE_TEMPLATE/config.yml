@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discord Support Server
+    url: https://discord.gg/nBbJxP29Hp
+    about: Fast player support, bug triage, recipe checks, and community tips.
+  - name: Questions & Community Discussions
+    url: https://github.com/jak-pan/astraledge/discussions
+    about: Ask questions, share trading tips, or discuss ideas with other AstralEdge users.
+  - name: AstralEdge Website & Interactive Guide
+    url: https://astraledge.org/
+    about: Interactive terminal preview, install steps, tooltip hotkeys, and slash commands.

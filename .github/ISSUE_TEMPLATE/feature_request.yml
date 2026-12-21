@@ -1,0 +1,24 @@
+name: Feature Request
+description: Suggest an improvement, new filter, or workflow enhancement for AstralEdge
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: What would you like AstralEdge to do?
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: How Would You Use It?
+      description: Describe the trading, crafting, leveling, or event workflow this helps with.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Extra Context / Screenshots (Optional)
+      description: Any UI layout ideas or related tabs (Arbitrage, Professions, Enchants, Events, etc.).

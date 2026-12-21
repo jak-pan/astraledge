@@ -1,0 +1,30 @@
+name: WoW Forever Data Correction
+description: Report a recipe reagent, skill level, vendor, writ, or waylaid crate difference on WoW Forever
+title: "[Data]: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        AstralEdge ships built-in WoW: Forever (`16001`) data for recipes, enchants, consumables, vendors, writs, and crates.
+        If you run `/ae auditrecipes` after opening your profession windows, you can paste any flagged diff right here!
+  - type: dropdown
+    id: category
+    attributes:
+      label: Data Category
+      options:
+        - Profession Recipe / Skill Bracket
+        - Enchant / Consumable / Stacking Rule
+        - NPC Vendor Price / Coordinates
+        - Craftsman's Writ
+        - Waylaid Crate / Event Item
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / `/ae auditrecipes` Output
+      description: Include the item/recipe name, itemID or spellID if known, and the expected reagents, skill level, or vendor details.
+      render: text
+    validations:
+      required: true
