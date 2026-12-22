@@ -1,5 +1,6 @@
 import re
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ADDON_DIR = Path(__file__).resolve().parent.parent / "AstralEdge"
@@ -17,6 +18,14 @@ class TestShoppingAndCharCooldown(unittest.TestCase):
         self.assertIn("AstralEdge_QuickAddHoveredToShopping()", bindings)
         self.assertIn('name="ASTRALEDGE_SHOPPING_ADD_MATS"', bindings)
         self.assertIn("AstralEdge_QuickAddHoveredMatsToShopping()", bindings)
+
+        root = ET.fromstring(bindings)
+        binding_els = root.findall("Binding")
+        headers = [el.attrib["header"] for el in binding_els if "header" in el.attrib]
+        self.assertEqual(len(headers), len(set(headers)))
+        self.assertEqual(headers, ["ASTRALEDGE"])
+        self.assertEqual(binding_els[0].attrib.get("header"), "ASTRALEDGE")
+        self.assertNotIn("header", binding_els[1].attrib)
 
     def test_shopping_core_api(self):
         src = (ADDON_DIR / "Core" / "Shopping.lua").read_text(encoding="utf-8")
