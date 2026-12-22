@@ -49,7 +49,7 @@
 
 ## Installation
 
-1. Download **`AstralEdge-0.1.0.zip`** (or the latest release zip) from [GitHub Releases](https://github.com/jak-pan/astraledge/releases) *(CurseForge listing coming soon)*.
+1. Install via **[CurseForge](https://www.curseforge.com/wow/addons/astraledge)**, **Wago Addons / WowUp**, or download the latest release zip from **[GitHub Releases](https://github.com/jak-pan/astraledge/releases)**.
 2. Extract the `AstralEdge` folder into your WoW: Forever AddOns folder:
    - **Windows:** `World of Warcraft\_forever_\Interface\AddOns\AstralEdge`
    - **macOS:** `World of Warcraft/_forever_/Interface/AddOns/AstralEdge`

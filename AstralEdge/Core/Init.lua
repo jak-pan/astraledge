@@ -2,7 +2,7 @@ local addonName, ns = ...
 AstralEdge = ns
 
 ns.ADDON_NAME = addonName
-ns.VERSION = "0.1.0"
+ns.VERSION = "0.1.1"
 
 ns.HOUSES = { "A", "H", "BW" }
 

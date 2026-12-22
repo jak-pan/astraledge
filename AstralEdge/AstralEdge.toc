@@ -3,7 +3,7 @@
 ## Title: |cff00d4aaAstralEdge|r
 ## Notes: TradingView AH charts, live order book, 3-house arbitrage, Craftsman's Writs & Waylaid Crates, profession planner, shopping lists, and trade ledger.
 ## Author: AstralEdge
-## Version: 0.1.0
+## Version: 0.1.1
 ## IconTexture: Interface\AddOns\AstralEdge\Media\icon
 ## Category-enUS: Auctions
 ## X-Category: Auction & Economy
@@ -11,6 +11,7 @@
 ## X-Website: https://astraledge.org/
 ## X-Bug-Tracker: https://github.com/jak-pan/astraledge/issues
 ## X-Discord: https://discord.gg/nBbJxP29Hp
+## X-Curse-Project-ID: 1893268
 ## OptionalDeps: Syndicator, Questie
 ## SavedVariables: AstralEdgeDB
 

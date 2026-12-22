@@ -486,7 +486,7 @@ local function handleSlash(msg)
         local gSync = (ns.GuildSync and ns.GuildSync.IsEnabled and ns.GuildSync.IsEnabled()) and "ON" or "OFF"
         local bnSync = (ns.GuildSync and ns.GuildSync.IsBNetEnabled and ns.GuildSync.IsBNetEnabled()) and "ON" or "OFF"
         local diagLines = {
-            "AstralEdge Version: v" .. tostring(ns.VERSION or "0.1.0"),
+            "AstralEdge Version: v" .. tostring(ns.VERSION or "0.1.1"),
             string.format("WoW Build: %s (%s) | Interface: %s", tostring(buildVer or "?"), tostring(buildNum or "?"), tostring(ifaceVer or "?")),
             string.format("Ruleset Key: %s | Arb Mode: %s | AutoScan: %s", tostring(mKey), tostring(arbMode), autoScan),
             string.format("House Counts: A=%d  H=%d  N=%d | Mem: %.1f KB", aCount, hCount, bwCount, memKb),

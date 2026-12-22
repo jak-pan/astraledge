@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.1] - 2026-12-23
+
+### Fixed
+- Removed duplicate `header="ASTRALEDGE"` attribute in `Bindings.xml` that caused WoW's `"Binding header ASTRALEDGE was attempted to be loaded more than once"` Lua warning on login.
+- Fixed automated GitHub Actions release packaging (`BigWigsMods/packager`) so release archives copy addon files and upload cleanly to GitHub Releases.
+
+### Changed
+- Added `## X-Curse-Project-ID: 1893268` TOC metadata.
+- Removed legacy Python sync scripts from the addon repository.
+
 ## [0.1.0] - 2026-12-22
 
 ### Highlights

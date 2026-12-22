@@ -34,12 +34,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      # -c skips CurseForge upload while building & attaching the release archive to the GitHub tag release.
+      # Publishes to GitHub Releases automatically, and to CurseForge/Wago when their API tokens are configured.
       - name: Package & Publish Addon
         uses: BigWigsMods/packager@v2
-        with:
-          args: -c
         env:
-          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CF_API_KEY }}
           WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}

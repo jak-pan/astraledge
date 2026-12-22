@@ -4340,7 +4340,7 @@ local function buildUI()
 
     local sTitle = T.CreateLabel(settingsMenu, 10, C.gold, "LEFT")
     sTitle:SetPoint("TOPLEFT", settingsMenu, "TOPLEFT", 12, -10)
-    sTitle:SetText("AstralEdge v" .. tostring(ns.VERSION or "0.1.0") .. " Settings")
+    sTitle:SetText("AstralEdge v" .. tostring(ns.VERSION or "0.1.1") .. " Settings")
     local sSub = T.CreateLabel(settingsMenu, 9, C.muted, "LEFT")
     sSub:SetPoint("TOPLEFT", settingsMenu, "TOPLEFT", 12, -24)
     sSub:SetText("Scanning, sync, tooltip sections & database retention")
