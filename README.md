@@ -40,8 +40,6 @@
     - `Ctrl+Shift` — Add all crafting materials to an item-named Shopping List
 - **Smart Anti-Stall Scanner:**
   - Automatic 15-minute `ReplicateItems` snapshot when visiting any AH (chunked processing with automatic slow-scan fallback and 4s yield when you buy, post, or search) plus tiered `Smart Scan`.
-- **Optional Python Sync Tools (`sync/`):**
-  - Zero-dependency Python 3 stdlib scripts (`sync/forever_sync.py`, `sync/merge_accounts.py`, `sync/import_auctionator.py`) for syncing Blizzard Forever API snapshots or merging SavedVariables across multiple local accounts.
 - **Optional Addon Integrations (`Questie` & `Syndicator`):**
   - **Questie (optional):** Adds live AH buyout, craft cost, and vendor prices to Questie's Quest Tracker tooltips, expands Closest Vendor map pins worldwide, and resolves sub-quest items in **Market -> My Quests**. *(AstralEdge's 150 Craftsman's Writs, capital/neutral vendors, and main features already work without Questie.)*
   - **Syndicator (optional):** Automatically imports bag, bank, and mail inventories across all alts for **Ledger**, **Professions**, and tooltips.
@@ -57,7 +55,7 @@
    - **macOS:** `World of Warcraft/_forever_/Interface/AddOns/AstralEdge`
 3. Restart WoW (or `/reload`), open the minimap button or type `/ae`, and visit your Auction House to populate local prices.
 
-> **Developer note:** A local test suite (`tests/check_lua.py` + `unittest`) and optional sample seed script (`python3 sync/demo_seed.py` / `--clear`) are included in the repository only and excluded from release `.zip` packages.
+> **Developer note:** A local test suite (`tests/check_lua.py` + `unittest`) is included in the repository only and excluded from release `.zip` packages.
 
 ---
 

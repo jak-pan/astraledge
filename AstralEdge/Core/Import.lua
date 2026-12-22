@@ -96,7 +96,7 @@ function Import.FromAuctionator()
         ns.Emit("MARKET_UPDATED", nil, nil)
         ns.Print(string.format("Imported %d items and %d vendor prices from Auctionator.", itemCount, vendorCount))
     else
-        ns.Print("No in-memory Auctionator data found (Auctionator is disabled). Run: python3 sync/import_auctionator.py")
+        ns.Print("No in-memory Auctionator data found. Enable Auctionator briefly and run /ae import.")
     end
     return itemCount, vendorCount
 end

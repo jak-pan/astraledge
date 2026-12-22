@@ -1,50 +1,13 @@
 import re
-import struct
 import sys
-import tempfile
-import time
 import unittest
 from pathlib import Path
 from typing import Dict, List
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "sync"))
 sys.path.insert(0, str(ROOT / "tests"))
 
 import check_lua  # noqa: E402
-import forever_sync  # noqa: E402
-import import_auctionator  # noqa: E402
-
-
-def encode_cbor_test(obj) -> bytes:
-    """Minimal CBOR encoder for test fixtures."""
-    if isinstance(obj, int):
-        if obj >= 0:
-            if obj < 24:
-                return bytes([obj])
-            if obj <= 0xFF:
-                return bytes([24, obj])
-            if obj <= 0xFFFF:
-                return bytes([25]) + struct.pack(">H", obj)
-            return bytes([26]) + struct.pack(">I", obj)
-        val = -1 - obj
-        return bytes([0x20 | 24, val]) if val <= 0xFF else bytes([0x20 | val])
-    if isinstance(obj, bytes):
-        n = len(obj)
-        hdr = bytes([0x40 | n]) if n < 24 else (bytes([0x40 | 24, n]) if n <= 0xFF else bytes([0x40 | 25]) + struct.pack(">H", n))
-        return hdr + obj
-    if isinstance(obj, str):
-        b = obj.encode("utf-8")
-        n = len(b)
-        hdr = bytes([0x60 | n]) if n < 24 else (bytes([0x60 | 24, n]) if n <= 0xFF else bytes([0x60 | 25]) + struct.pack(">H", n))
-        return hdr + b
-    if isinstance(obj, list):
-        return bytes([0x80 | len(obj)]) + b"".join(encode_cbor_test(x) for x in obj)
-    if isinstance(obj, dict):
-        return bytes([0xA0 | len(obj)]) + b"".join(
-            encode_cbor_test(k) + encode_cbor_test(v) for k, v in obj.items()
-        )
-    raise TypeError(type(obj))
 
 
 def parse_guild_packet_py(msg: str, now_ts: int) -> List[Dict]:
@@ -64,54 +27,6 @@ def parse_guild_packet_py(msg: str, now_ts: int) -> List[Dict]:
 
 
 class TestScannerAndSync(unittest.TestCase):
-    def test_cbor_roundtrip_and_auctionator_conversion(self):
-        # Auctionator LibCBOR uses major type 2 byte strings for keys
-        payload = {
-            b"gr:15231:15": {
-                b"m": 5034,
-                b"h": {b"2530": 5290, b"2531": 5034},
-                b"l": {b"2530": 5099, b"2531": 5000},
-                b"a": {b"2530": 2, b"2531": 3},
-            },
-            b"13468": {
-                b"m": 420000,
-                b"h": {b"2531": 450000},
-                b"l": [],
-                b"a": {b"2531": 12},
-            },
-        }
-        blob = encode_cbor_test(payload)
-        decoded = import_auctionator.decode_cbor(blob)
-        self.assertIn(b"gr:15231:15", decoded)
-        self.assertIn(b"13468", decoded)
-
-        converted = import_auctionator.convert_decoded_records(decoded, now_ts=1796600000)
-        self.assertIn(15231, converted)
-        self.assertIn(13468, converted)
-        self.assertEqual(converted[15231]["p"], 5034)
-        self.assertEqual(len(converted[15231]["c1"]), 2)
-        self.assertEqual(converted[13468]["p"], 420000)
-
-        with tempfile.TemporaryDirectory() as tmp:
-            out_lua = Path(tmp) / "SyncedMarket.lua"
-            forever_sync.export_lua(
-                {"A": {}, "H": converted, "BW": {}},
-                "imported",
-                "auctionator",
-                "default",
-                1796600000,
-                out_lua,
-            )
-            errs = check_lua.check_lua_source(out_lua.read_text(encoding="utf-8"), str(out_lua))
-            self.assertEqual(errs, [])
-
-    def test_lua_string_unescape_preserves_binary_bytes(self):
-        # Lua SavedVariables encodes \000, \n, \\, \" and raw UTF-8/binary bytes
-        literal = b'"\\000\\001\\n\\\\\\"ABC\\255"'
-        raw, after = import_auctionator.unescape_lua_string_bytes(literal, 0)
-        self.assertEqual(raw, b'\x00\x01\n\\"ABC\xff')
-        self.assertEqual(after, len(literal))
-
     def test_guild_sync_validation_rejects_future_and_invalid(self):
         now = 1796600000
         # Valid + future-spoofed (+999s) + invalid house

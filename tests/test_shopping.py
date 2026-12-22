@@ -494,7 +494,6 @@ class TestShoppingAndCharCooldown(unittest.TestCase):
 
         pkgmeta_src = (repo_root / ".pkgmeta").read_text(encoding="utf-8")
         self.assertIn("- tests", pkgmeta_src)
-        self.assertIn("- sync", pkgmeta_src)
 
         web_index_path = next(
             (p for p in (repo_root / "docs" / "index.html", repo_root.parent / "astraledge-web" / "docs" / "index.html") if p.is_file()),
@@ -502,9 +501,9 @@ class TestShoppingAndCharCooldown(unittest.TestCase):
         )
         if web_index_path is not None:
             index_src = web_index_path.read_text(encoding="utf-8")
-            self.assertIn("ae-win", index_src)
-            self.assertIn("assets/screenshots/events-writs.jpg", index_src)
-            self.assertIn("https://discord.gg/nBbJxP29Hp", index_src)
+            self.assertIn("landing.css", index_src)
+            self.assertIn("assets/screenshots/market-myquests.jpg", index_src)
+            self.assertIn("https://github.com/jak-pan/astraledge", index_src)
             self.assertNotIn("YOUR_", index_src, f"Placeholder found in {web_index_path}")
             self.assertNotIn("/Users/", index_src, f"Local path found in {web_index_path}")
 

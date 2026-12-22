@@ -5,6 +5,3 @@ __pycache__/
 *.zip
 .vscode/
 .idea/
-sync/config.json
-sync/*.db
-sync/*.sqlite
